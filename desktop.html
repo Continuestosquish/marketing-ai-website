@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Afterglow • Tranwrecks Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141634;color:white;font:15px system-ui,sans-serif;color-scheme:dark}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header,nav,dialog{background:#101633ca;backdrop-filter:blur(22px);border:1px solid #ffffff32;box-shadow:0 18px 60px #08081e44}
+header,section,article,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:10px 4%;font-size:14px;border-width:0 0 1px}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none}
+button,a{border:0;border-radius:12px;padding:9px 13px;background:#ffffff14}
+button:hover,a:hover{background-color:#ffffff29}
+:focus-visible{outline:3px solid #ffce89;outline-offset:2px}
+main{text-align:center;position:fixed;top:16%;width:100%;text-shadow:0 5px 32px #18072850}
+time{font-size:clamp(60px,min(18vw,15vh),154px);font-weight:550;letter-spacing:-.065em;line-height:1.1}
+#date{font-size:18px;letter-spacing:.04em}
+nav{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);padding:10px;border-radius:28px}
+nav button{background:none;font-size:13px;font-weight:600;white-space:nowrap;padding:7px 10px}
+svg{display:block;width:58px;height:58px;margin:0 auto 7px;box-shadow:inset 0 2px 1px #ffffff77,0 4px 8px #0002;border-radius:17px;background:linear-gradient(145deg,#78e6df,#087d99)}
+nav button:nth-child(2) svg{background:linear-gradient(145deg,#ffda77,#ea704d)}
+nav button:last-child svg{background:linear-gradient(145deg,#f99aca,#9c3ed9)}
+nav button:hover svg{transform:translateY(-3px)}
+dialog{border-radius:24px;color:white;width:min(410px,94vw);padding:22px;text-align:center;background:#151932f5}
+dialog::backdrop{background:#08092155}
+section{border-bottom:1px solid #ffffff24;padding-bottom:14px}
+h2{margin:0;font-size:20px}
+p{color:#d9dcf4;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0}
+.grid button{aspect-ratio:1;padding:0;font-size:28px;font-weight:bold;border:1px solid #ffffff18}
+.grid .lit{background:#ffc26d;box-shadow:0 0 16px #ffab352f;color:#441929}
+.grid .face{background:#8ce2d7;color:#143044}
+.grid .paired{opacity:.56}
+#record{width:124px;height:124px;margin:22px auto;border-radius:50%;background:radial-gradient(circle,#181934 5%,#ff99be 6% 24%,transparent 25%),repeating-radial-gradient(#141426 0 3px,#23233a 4px 5px);box-shadow:0 0 0 1px #ffffff32,0 8px 25px #0005}
+audio{width:100%;display:block;margin:12px 0}
+#title,#queue button{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#queue{max-height:140px;overflow:auto;margin-top:12px}
+#queue button{text-align:left;margin:2px 0;font-size:14px}
+#queue .active{color:#ffabd9}
+#playing{font-weight:400;color:#ffaad9;background:none;font-size:13px}
+@media(max-height:480px){main{top:18%}nav{bottom:2%;padding:3px}svg{width:40px;height:40px;border-radius:10px}header{padding:3px 4%}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><strong>✦ &nbsp;Afterglow</strong><button id="playing" hidden>♫ Playing</button><a href="./">Exit ↗</a></header>
+<main><time id="clock"></time><div id="date"></div></main>
+<nav aria-label="Desktop apps">
+<button data-app="pairs"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="white"><rect x="12" y="13" width="22" height="31" rx="5" transform="rotate(-14 23 29)" opacity=".6"/><rect x="25" y="15" width="22" height="31" rx="5" transform="rotate(12 36 30)"/></g><path fill="#138ea4" d="M37 21l2 7 6 3-7 2-4 7-1-8-6-3 7-2z"/></svg>Pairs</button>
+<button data-app="lights"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M34 7L13 34h14l-2 19 22-29H33Z"/></svg>Lights Out</button>
+<button data-app="music"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M21 17l24-6v28a7 6 0 1 1-4-6V21l-16 4v19a7 6 0 1 1-4-6Z"/></svg>Music</button>
+</nav>
+<dialog id="pairs">
+<section><h2>Pairs</h2><button aria-label="Close">✕</button></section>
+<p>Flip two cards to find a matching pair.</p>
+<div class="grid"></div>
+<article><output></output><button>Shuffle</button></article>
+</dialog>
+<dialog id="lights">
+<section><h2>Lights Out</h2><button aria-label="Close">✕</button></section>
+<p>Turn off every light. Each tap flips a tile and its neighbors above, below and to the sides.</p>
+<div class="grid"></div>
+<article><output></output><button>New game</button></article>
+</dialog>
+<dialog id="music">
+<section><h2>Music</h2><button aria-label="Close">✕</button></section>
+<div id="record"></div>
+<strong id="title">Pick songs from your device</strong>
+<audio controls></audio>
+<article><button id="prev" aria-label="Previous">◀</button><button id="pick">Choose music</button><button id="next" aria-label="Next">▶</button></article>
+<input id="files" type="file" accept="audio/*" multiple hidden>
+<p id="info" role="status">Files stay on this device. Close the player to keep listening while you play.</p>
+<div id="queue"></div>
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+function paint(){
+  const canvas=$('#sky'), w=canvas.width=innerWidth,h=canvas.height=innerHeight;
+  const c=canvas.getContext('2d');
+  let seed=735;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  const sky=c.createLinearGradient(0,0,0,h);
+  ['#101736','#333880','#aa6eb0','#ffad85','#794f86','#171737'].forEach((color,i)=>sky.addColorStop(i/5,color));
+  c.fillStyle=sky;c.fillRect(0,0,w,h);
+  for(let i=0;i<w/3;i++){
+    c.fillStyle='rgba(255,255,255,'+rand()*.8+')';
+    const size=rand()*1.8;c.fillRect(w*rand(),h*rand()*.51,size,size);
+  }
+  const x=w*.5,y=h*.54,r=Math.min(w*.13,h*.084);
+  c.fillStyle='#ffedc0';c.shadowColor='#ffd69a';c.shadowBlur=45;
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();c.shadowBlur=0;
+  for(let i=0;i<850;i++){
+    const t=rand(),length=rand()*r*(.7+t);
+    c.fillStyle='rgba(255,214,168,'+rand()*(1-t)*.55+')';
+    c.fillRect(x+(rand()-.5)*r*(1+3*t)-length/2,h*(.6+.34*t),length,1+rand());
+  }
+  ['#815387','#4c3872','#302958','#181935','#0e1229'].forEach((color,i)=>{
+    for(const side of [0,1]){
+      c.beginPath();c.moveTo(side*w,h);
+      const end=w*(.49-.057*i-rand()*.065);
+      let jitter=0;
+      for(let j=0;j<=end;j++){
+        jitter=.94*jitter+(rand()-.5)*3;
+        const t=j/end;
+        const z=.6+.054*i-(1-t)*(.21+.04*Math.sin(12*t+i+side*3));
+        c.lineTo(side?w-j:j,h*z+jitter);
+      }
+      c.lineTo(side*w,h*(.6+.054*i+.012));c.fillStyle=color;c.fill();
+    }
+  });
+}
+paint();window.addEventListener('resize',paint);
+function tick(){
+  const d=new Date();
+  $('#clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  $('#date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+tick();setInterval(tick,1000);
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>$('#'+b.dataset.app).showModal());
+document.querySelectorAll('dialog').forEach(d=>d.querySelector('section button').onclick=()=>d.close());
+
+function game(id,start){
+  const dialog=$(id),grid=dialog.querySelector('.grid'),score=dialog.querySelector('output');
+  const tiles=Array.from({length:16},()=>grid.appendChild(document.createElement('button')));
+  const reset=()=>start(tiles,score);
+  dialog.querySelector('article button').onclick=reset;
+  reset();
+}
+let pending;
+game('#pairs',(tiles,score)=>{
+  clearTimeout(pending);
+  const deck=[...'★◆▲●☾☀♥✿'.repeat(2)];
+  for(let i=15;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  let first=null,moves=0,count=0;
+  score.value='0 / 8 pairs';
+  tiles.forEach((b,i)=>{
+    function hide(){b.className='';b.textContent='?';b.setAttribute('aria-label','Card '+(tiles.indexOf(b)+1))}
+    hide();
+    b.onclick=()=>{
+      if(pending || b.className)return;
+      b.className='face';b.textContent=deck[i];b.removeAttribute('aria-label');
+      if(!first){first=b;return}
+      moves++;
+      const a=first;first=null;
+      if(a.textContent===b.textContent){
+        a.className=b.className='face paired';count++;
+      }else{
+        pending=setTimeout(()=>{
+          for(const card of [a,b]){
+            card.className='';card.textContent='?';card.setAttribute('aria-label','Card '+(tiles.indexOf(card)+1));
+          }
+          pending=null;
+        },700);
+      }
+      score.value=(count===8?'You won!':count+' / 8 pairs')+' · '+moves+' moves';
+    };
+  });
+  pending=null;
+});
+game('#lights',(tiles,score)=>{
+  let moves=0,done=false;
+  const board=Array(16).fill(false);
+  function flip(i){
+    board.forEach((_,j)=>{
+      if(Math.abs(j%4-i%4)+Math.abs((j>>2)-(i>>2))<=1)board[j]=!board[j];
+    });
+  }
+  for(let i=0;i<6;i++)flip(Math.floor(Math.random()*16));
+  if(!board.some(Boolean))flip(5);
+  function draw(){
+    done=!board.some(Boolean);
+    score.value=(done?'You won! · ':'')+moves+' moves';
+    tiles.forEach((b,i)=>{
+      b.className=board[i]?'lit':'';
+      b.textContent=board[i]?'✦':'';
+      b.setAttribute('aria-label','Light '+(i+1));
+      b.setAttribute('aria-pressed',board[i]);
+      b.onclick=()=>{if(!done){flip(i);moves++;draw()}};
+    });
+  }
+  draw();
+});
+
+const audio=$('audio'),files=$('#files'),queue=$('#queue');
+let tracks=[],index=0;
+function play(i){
+  if(!tracks.length)return;
+  index=(i+tracks.length)%tracks.length;
+  if(audio.src)URL.revokeObjectURL(audio.src);
+  audio.src=URL.createObjectURL(tracks[index]);
+  $('#title').textContent=tracks[index].name;
+  $('#info').textContent='Track '+(index+1)+' of '+tracks.length+' · Plays locally';
+  Array.from(queue.children).forEach((b,j)=>b.classList.toggle('active',index===j));
+  audio.play().catch(e=>{if(e.name!=='AbortError')$('#info').textContent='Could not start playback. Press play or try another file.'});
+}
+$('#pick').onclick=()=>files.click();
+files.onchange=()=>{
+  if(!files.files.length)return;
+  tracks=Array.from(files.files);files.value='';
+  queue.replaceChildren();
+  tracks.forEach((f,i)=>{
+    const b=queue.appendChild(document.createElement('button'));
+    b.textContent=f.name;b.onclick=()=>play(i);
+  });
+  play(0);
+};
+$('#prev').onclick=()=>play(index-1);
+$('#next').onclick=()=>play(index+1);
+audio.onended=()=>{if(index+1<tracks.length)play(index+1)};
+audio.onplaying=()=>$('#playing').hidden=false;
+audio.onpause=()=>$('#playing').hidden=true;
+$('#playing').onclick=()=>$('#music').showModal();
+</script>
+</body>
+</html>
