@@ -68,6 +68,42 @@ nav button:nth-child(4) svg{background:linear-gradient(145deg,#ffda77,#ea704d)}
 #report{font-size:14px}
 nav #openPulse svg{background:linear-gradient(145deg,#62eeba,#137ab0)}
 @media(max-width:550px){nav button{width:16.66%;font-size:clamp(9px,2.5vw,12px)}}
+nav{max-width:96vw;gap:5px}
+nav button[data-rhythm="orbit"] svg{background:linear-gradient(145deg,#fbb6e0,#cd398f)}
+nav button[data-rhythm="keys"] svg{background:linear-gradient(145deg,#8af8da,#4b51da)}
+@media(max-width:680px){
+  nav{width:min(94%,420px);display:grid;grid-template-columns:repeat(4,1fr);padding:10px}
+  nav button{width:100%;font-size:12px;padding:4px 0}
+  nav svg{width:42px;height:42px;margin-bottom:3px}
+}
+#rhythm{width:min(940px,96vw);max-height:96dvh;background:#0e1329;padding:16px 20px 18px;overflow:auto;text-align:left}
+#rhythm section{padding-bottom:10px}
+#rhythm h2{font-size:25px;letter-spacing:-.04em}
+#rhythm .subtitle{font-size:13px;color:#aab9dd;margin:3px 0 0}
+#rhythm .toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0}
+#rhythm label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#c2cce7;min-width:0}
+#rhythm label:first-child{flex:1;min-width:130px}
+#rhythm select{height:37px;font:inherit;background:#1d2543;border:1px solid #ffffff24;border-radius:8px;color:#fff;padding:0 7px;max-width:100%;font-size:14px}
+#rhythm input[type=range]{width:96px;height:34px;accent-color:#9ef5d9}
+#rhythm .meters{display:grid;grid-template-columns:repeat(3,1fr) 1fr;gap:7px;margin:0 0 8px}
+#rhythm .meters div{padding:7px 10px;border-radius:10px;background:#19223d;display:flex;flex-direction:column;overflow:hidden}
+#rhythm .meters small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#93a3c9}
+#rhythm .meters output{font-size:clamp(16px,3vw,23px);font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rh-stage{position:relative;width:100%;max-width:min(100%,112vh);margin:auto;aspect-ratio:8/4.8;overflow:hidden;border-radius:14px;background:#080f24;border:1px solid #566a9d4d}
+#rhCanvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#rhMessage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;text-align:center;padding:14px;background:linear-gradient(90deg,#080f24aa,#0a1128ec,#080f24aa)}
+#rhMessage[hidden]{display:none}
+#rhMessage div{max-width:380px}
+#rhHeadline{font-size:clamp(25px,5vw,46px);font-weight:730;letter-spacing:-.05em;margin:0 0 7px;color:#eff8ff}
+#rhDetail{font-size:clamp(12px,2.5vw,16px);color:#c5d4f9;margin:0;white-space:pre-line}
+#rhythm progress{width:100%;height:4px;vertical-align:middle;accent-color:#92fdd5;border:none}
+#rhythm .rh-footer{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+#rhStatus{color:#b7c9e9;font-size:13px;flex:1;line-height:1.4}
+#rhStart{background:#a9ffdc;color:#101a2f;font-weight:700;min-width:92px}
+#rhRestart{background:#ffffff12}
+#rhythm button:disabled{opacity:.5;cursor:default}
+#rhythm .key{font:600 12px system-ui}
+@media(max-width:540px){#rhythm{padding:12px;width:min(97vw,940px)}#rhythm .toolbar{gap:6px;margin:8px 0}#rhythm label{font-size:11px}#rhythm label:last-child{display:none}#rhythm .meters div{padding:5px 6px}#rhythm .meters small{letter-spacing:0;font-size:9px}#rhythm .rh-footer{gap:6px}#rhStatus{min-width:100%;order:1}#rhythm section{padding-bottom:7px}#rhythm .subtitle{font-size:12px}}
 </style>
 </head>
 <body>
@@ -81,7 +117,36 @@ nav #openPulse svg{background:linear-gradient(145deg,#62eeba,#137ab0)}
 <button data-app="lights"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M34 7L13 34h14l-2 19 22-29H33Z"/></svg>Lights Out</button>
 <button data-app="music"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M21 17l24-6v28a7 6 0 1 1-4-6V21l-16 4v19a7 6 0 1 1-4-6Z"/></svg>Music</button>
 <button id="openPulse"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="17" stroke="white" stroke-width="4" fill="none"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="45" cy="19" r="6" fill="#ffe598"/></svg>Pulse</button>
-</nav>
+<button data-rhythm="orbit"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 8l19 11v22L30 52 11 41V19Z" fill="none" stroke="white" stroke-width="3"/><path d="M30 17l11 6v14l-11 6-11-6V23Z" fill="#fff"/><circle cx="30" cy="30" r="5" fill="#a547aa"/></svg>Orbit</button>
+<button data-rhythm="keys"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10 10v39m13-39v39m13-39v39m13-39v39" stroke="#ffffff55" stroke-width="6" stroke-linecap="round"/><path stroke="white" stroke-width="7" stroke-linecap="round" d="M10 28v2m13-16v2m13 21v2m13-14v2"/><path stroke="white" stroke-width="3" d="M7 47h46"/></svg>Beatline</button>
+</nav><dialog id="rhythm" aria-labelledby="rhName">
+<section>
+  <div><h2 id="rhName">Orbit</h2><p class="subtitle" id="rhSubtitle"></p></div>
+  <button aria-label="Close rhythm game">✕</button>
+</section>
+<div class="toolbar">
+  <label>Song<select id="rhSong"></select></label>
+  <label>Difficulty<select id="rhDiff"><option value="easy">Easy</option><option selected value="normal">Normal</option><option value="hard">Hard</option></select></label>
+  <label>Volume<input id="rhVolume" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+</div>
+<div class="meters">
+  <div><small>Score</small><output id="rhScore">0</output></div>
+  <div><small>Combo</small><output id="rhCombo">0×</output></div>
+  <div><small>Accuracy</small><output id="rhAcc">100%</output></div>
+  <div><small>Best</small><output id="rhBest">0</output></div>
+</div>
+<div class="rh-stage">
+  <canvas id="rhCanvas" width="800" height="480" tabindex="0" aria-label="Rhythm play field"></canvas>
+  <div id="rhMessage"><div><p id="rhHeadline">Ready?</p><p id="rhDetail"></p></div></div>
+</div>
+<progress id="rhProgress" max="1" value="0" aria-label="Song progress"></progress>
+<div class="rh-footer">
+  <output id="rhStatus" aria-live="polite">Choose a song and start.</output>
+  <button id="rhRestart" hidden>Restart</button><button id="rhStart">Start</button>
+</div>
+<audio id="rhAudio" preload="auto" hidden></audio>
+</dialog>
+
 <dialog id="pulse">
 <section><h2>Pulse</h2><button aria-label="Close">✕</button></section>
 <p>Move with WASD, arrows or drag. Auto-fire targets the closest enemy. Collect 10 sparks to heal after a wave.</p>
@@ -229,7 +294,7 @@ game('#lights',(tiles,score)=>{
   draw();
 });
 
-const audio=$('audio'),files=$('#files'),queue=$('#queue');
+const audio=$('#music audio'),files=$('#files'),queue=$('#queue');
 let tracks=[],index=0,playlist=[];
 function play(i){
   if(!tracks.length)return;playlist=tracks;
@@ -522,6 +587,233 @@ field.onpointerdown=field.onpointermove=e=>{
   if(mode!=='playing'||!e.buttons)return;
   const b=field.getBoundingClientRect();aim={x:(e.clientX-b.left)*340/b.width,y:(e.clientY-b.top)*360/b.height};
 };
+// Original audio-synced rhythm games. Chart timing uses the PCM step length.
+(()=>{
+  const dialog=$('#rhythm'),canvas=$('#rhCanvas'),g=canvas.getContext('2d'),music=$('#rhAudio');
+  const songSelect=$('#rhSong'),diffSelect=$('#rhDiff'),start=$('#rhStart'),restart=$('#rhRestart');
+  const progress=$('#rhProgress'),status=$('#rhStatus'),overlay=$('#rhMessage'),head=$('#rhHeadline'),detail=$('#rhDetail');
+  const colors=['#73f4e4','#ff8ac3','#c998ff','#ffcc82'];
+  const keyLabels=['D','F','J','K'],level={easy:{early:.195,perfect:.095,lead:1.45},normal:{early:.145,perfect:.062,lead:1.2},hard:{early:.115,perfect:.045,lead:.94}};
+  const blobs=[];
+  let mode='orbit',phase='ready',chart=[],song=1,difficulty='normal',step=0,duration=1,frame=0,session=0;
+  let score=0,combo=0,bestCombo=0,perfect=0,good=0,miss=0,judgment=null;
+  let pointer={x:-500,y:-500},held=[false,false,false,false],flash=[0,0,0,0],effects=[],currentUrl='';
+  for(const [i,s] of songs.entries())songSelect.add(new Option(s[0]+' · '+s[1]+' BPM',i));
+  songSelect.value='1';
+  const config=()=>level[difficulty];
+  function timing(n){return Math.round(22050*30/songs[n][1])/22050}
+  function chartFor(n,d,kind){
+    const beatStep=timing(n),hits=[];
+    let seed=1247+311*n+(kind==='keys'?35:0);
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    let prev={x:400,y:240,lane:0};
+    for(let beat=4;beat<126;beat++){
+      const b=beat%8;
+      const select=d==='easy'?beat%4===0:d==='normal'?beat%2===0:(beat%2===0||b===3||b===7||(n===1&&b===5));
+      if(!select)continue;
+      let x,y,lane;
+      // Spread consecutive aim targets across the field.
+      do{x=115+random()*570;y=100+random()*280}while(Math.hypot(x-prev.x,y-prev.y)<115);
+      lane=Math.floor(random()*4);
+      if(lane===prev.lane&&random()<.75)lane=(lane+1+Math.floor(random()*3))%4;
+      const note={t:beat*beatStep,x,y,lane,number:hits.length+1,state:0};
+      hits.push(note);prev=note;
+      if(kind==='keys'&&d==='hard'&&beat%16===8)hits.push({t:beat*beatStep,lane:(lane+2)%4,state:0});
+    }
+    return hits;
+  }
+  const keyFor=()=>['afterglow-rhythm-v1',mode,song,difficulty].join(':');
+  function savedBest(){try{return Number(localStorage.getItem(keyFor()))||0}catch{return 0}}
+  function persistBest(){try{if(score>savedBest())localStorage.setItem(keyFor(),String(score))}catch{}}
+  function accuracy(){const count=perfect+good+miss;return count?Math.round((perfect+.5*good)*100/count):100}
+  function hud(){
+    $('#rhScore').value=score.toLocaleString('en-US');$('#rhCombo').value=combo+'×';$('#rhAcc').value=accuracy()+'%';$('#rhBest').value=savedBest().toLocaleString('en-US');
+  }
+  function message(title,body){overlay.hidden=!title;head.textContent=title;detail.textContent=body}
+  function setPhase(next){
+    phase=next;
+    songSelect.disabled=diffSelect.disabled=['loading','playing','paused'].includes(next);
+    start.disabled=next==='loading';
+    start.textContent=({ready:'Start',loading:'Loading…',playing:'Pause',paused:'Resume',finished:'Play again'})[next];
+    restart.hidden=!['playing','paused','finished'].includes(next);
+  }
+  function stopAudio(release){
+    cancelAnimationFrame(frame);music.pause();held.fill(false);session++;
+    if(release&&currentUrl){music.removeAttribute('src');music.load();URL.revokeObjectURL(currentUrl);currentUrl=''}
+  }
+  function ready(){
+    stopAudio(true);
+    song=Number(songSelect.value);difficulty=diffSelect.value;step=timing(song);duration=step*128;
+    chart=chartFor(song,difficulty,mode);
+    score=combo=bestCombo=perfect=good=miss=0;judgment=null;effects=[];flash.fill(0);progress.value=0;
+    hud();setPhase('ready');draw(0);
+    message('Ready to play?',songs[song][0]+' · '+chart.length+' notes · '+Math.round(duration)+' sec');
+    status.value=mode==='orbit'?'Aim with your mouse and tap, or use Z / X. Hit as the outer outline meets the pad.':'Press D, F, J, K or tap the lanes as notes reach the hit line.';
+  }
+  function open(kind){
+    mode=kind;$('#rhName').textContent=kind==='orbit'?'Orbit':'Beatline';
+    $('#rhSubtitle').textContent=kind==='orbit'?'Precision tapping to the rhythm':'Four lanes. One rhythm.';
+    pointer={x:-500,y:-500};ready();dialog.showModal();
+  }
+  document.querySelectorAll('[data-rhythm]').forEach(b=>b.onclick=()=>open(b.dataset.rhythm));
+  songSelect.onchange=diffSelect.onchange=ready;
+  music.volume=Number($('#rhVolume').value);$('#rhVolume').oninput=e=>music.volume=Number(e.target.value);
+  // Pause the desk player while a rhythm session uses the same songs.
+  async function begin(){
+    audio.pause();
+    const token=++session;setPhase('loading');message('Loading song…','');
+    try{
+      if(!currentUrl){
+        const blob=blobs[song]??(blobs[song]=synth(song));
+        currentUrl=URL.createObjectURL(blob);music.src=currentUrl;
+      }
+      music.volume=Number($('#rhVolume').value);
+      await music.play();
+      if(token!==session||!dialog.open){music.pause();return}
+      setPhase('playing');canvas.focus({preventScroll:true});
+      message('','');status.value=mode==='orbit'?'Tap when the outline reaches the pad.':'D  F  J  K  ·  Match the hit line';
+      frame=requestAnimationFrame(tick);
+    }catch(e){
+      if(token!==session)return;
+      stopAudio(true);ready();message('Playback failed','Try starting the song again.');status.value='Audio could not start.';
+    }
+  }
+  function pause(){
+    if(phase!=='playing'&&phase!=='loading')return;
+    stopAudio(false);setPhase('paused');message('Paused','Resume when you’re ready.');status.value='Song paused.';
+  }
+  function finish(){
+    if(phase==='finished')return;
+    for(const n of chart)if(!n.state)judge(n,'miss',duration);
+    stopAudio(false);persistBest();hud();progress.value=1;draw(duration);setPhase('finished');
+    const acc=accuracy(),rank=acc===100?'S+':acc>=95?'S':acc>=85?'A':acc>=70?'B':acc>=50?'C':'D';
+    message('Rank '+rank+' · '+acc+'%',score.toLocaleString('en-US')+' points · '+bestCombo+'× max combo\n'+perfect+' perfect · '+good+' good · '+miss+' missed');
+    status.value='Song complete.';
+  }
+  start.onclick=()=>{if(phase==='playing')pause();else {if(phase==='finished')ready();begin()}};
+  restart.onclick=()=>{ready();begin()};
+  dialog.addEventListener('close',()=>{stopAudio(true);setPhase('ready')});
+  dialog.addEventListener('cancel',()=>stopAudio(true));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('blur',pause);
+  music.addEventListener('ended',()=>{if(phase==='playing')finish()});
+  music.addEventListener('error',()=>{if(phase==='playing'){ready();message('Playback stopped','Try again.')}});
+  function judge(n,type,t){
+    if(n.state)return;
+    n.state=type==='miss'?3:type==='perfect'?1:2;
+    if(type==='miss'){miss++;combo=0}
+    else{
+      if(type==='perfect')perfect++;else good++;
+      combo++;bestCombo=Math.max(bestCombo,combo);
+      score+=(type==='perfect'?1000:500)+Math.min(combo-1,30)*20;
+      if(mode==='keys')flash[n.lane]=t+.16;
+    }
+    judgment={type,t};if(mode==='orbit'&&type!=='miss')effects.push({x:n.x,y:n.y,t,color:colors[n.number%4]});
+    hud();
+  }
+  function hit(lane,pos){
+    if(phase!=='playing')return;
+    const t=music.currentTime,window=config().early;
+    let target=null,delta=Infinity;
+    for(const n of chart){
+      if(n.state||Math.abs(n.t-t)>window)continue;
+      if(mode==='keys'?n.lane!==lane:Math.hypot(n.x-pos.x,n.y-pos.y)>50)continue;
+      if(Math.abs(n.t-t)<delta){delta=Math.abs(n.t-t);target=n}
+    }
+    if(target)judge(target,delta<=config().perfect?'perfect':'good',t);
+    else{judgment={type:'offbeat',t};if(mode==='keys')flash[lane]=t+.09}
+  }
+  function xy(e){
+    const b=canvas.getBoundingClientRect();return {x:(e.clientX-b.left)*800/b.width,y:(e.clientY-b.top)*480/b.height};
+  }
+  canvas.addEventListener('pointermove',e=>pointer=xy(e));
+  canvas.addEventListener('pointerdown',e=>{
+    e.preventDefault();pointer=xy(e);
+    const lane=Math.floor((pointer.x-168)/116);
+    if(mode==='orbit')hit(0,pointer);
+    else if(lane>=0&&lane<4)hit(lane,pointer);
+  });
+  const mapKeys={d:0,f:1,j:2,k:3,ArrowLeft:0,ArrowDown:1,ArrowUp:2,ArrowRight:3};
+  window.addEventListener('keydown',e=>{
+    if(!dialog.open||phase!=='playing'||e.repeat)return;
+    if(mode==='keys'&&Object.hasOwn(mapKeys,e.key)){
+      e.preventDefault();const lane=mapKeys[e.key];held[lane]=true;hit(lane,pointer);
+    }else if(mode==='orbit'&&['z','x'].includes(e.key.toLowerCase())){
+      e.preventDefault();hit(0,pointer);
+    }
+  });
+  window.addEventListener('keyup',e=>{if(Object.hasOwn(mapKeys,e.key))held[mapKeys[e.key]]=false});
+  function tick(){
+    if(phase!=='playing')return;
+    const t=music.currentTime;
+    for(const n of chart)if(!n.state&&t-n.t>config().early)judge(n,'miss',t);
+    progress.value=Math.min(1,t/duration);draw(t);frame=requestAnimationFrame(tick);
+  }
+  function poly(x,y,r,fill,stroke,width=2){
+    g.beginPath();
+    for(let j=0;j<6;j++){const a=-Math.PI/2+j*Math.PI/3;const xx=x+Math.cos(a)*r,yy=y+Math.sin(a)*r;if(j===0)g.moveTo(xx,yy);else g.lineTo(xx,yy)}
+    g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+  }
+  function box(x,y,w,h,r,fill,stroke){
+    g.beginPath();g.roundRect(x,y,w,h,r);
+    if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}
+  }
+  function label(s,x,y,size,color,weight=600){
+    g.font=weight+' '+size+'px system-ui';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y);
+  }
+  function orbit(t){
+    const lead=config().lead;
+    for(let j=0;j<chart.length;j++){
+      const n=chart[j],dt=n.t-t;
+      if(n.state||dt>lead||dt<-.2)continue;
+      const c=colors[n.number%4];
+      g.globalAlpha=Math.min(1,Math.max(.1,(lead-dt)*4));
+      const outer=50+Math.max(0,dt/lead)*62;
+      poly(n.x,n.y,outer,null,c,2);
+      poly(n.x,n.y,46,c+'28',c,3);
+      poly(n.x,n.y,35,'#171c39',null);
+      label(String(n.number),n.x,n.y,27,c,750);
+      g.globalAlpha=1;
+    }
+    effects=effects.filter(e=>t-e.t<.33);
+    for(const e of effects){
+      const f=(t-e.t)/.33;g.globalAlpha=Math.max(0,1-f);
+      poly(e.x,e.y,47+28*f,null,e.color,3);g.globalAlpha=1;
+    }
+  }
+  function lanes(t){
+    const lead=config().lead,hitY=387;
+    for(let i=0;i<4;i++){
+      const x=168+i*116,c=colors[i];
+      const high=held[i]||flash[i]>t;
+      box(x+3,8,110,464,13,high?c+'29':'#141e37',null);
+      box(x+3,hitY-12,110,24,7,high?c:c+'26',c);
+      label(keyLabels[i],x+58,439,26,high?'white':c,750);
+    }
+    for(const n of chart){
+      if(n.state)continue;
+      const dt=n.t-t;if(dt>lead||dt<-.2)continue;
+      const y=hitY-dt/lead*(hitY-12);
+      box(168+n.lane*116+12,y-14,92,28,9,colors[n.lane],null);
+      box(168+n.lane*116+21,y-10,74,4,2,'#ffffff70',null);
+    }
+  }
+  function draw(t){
+    const grad=g.createLinearGradient(0,0,800,480);grad.addColorStop(0,'#101a37');grad.addColorStop(1,'#090d20');
+    g.fillStyle=grad;g.fillRect(0,0,800,480);
+    g.strokeStyle='#a4b6f00b';g.lineWidth=1;g.beginPath();
+    for(let j=0;j<800;j+=40){g.moveTo(j,0);g.lineTo(j,480)}
+    for(let j=0;j<480;j+=40){g.moveTo(0,j);g.lineTo(800,j)}g.stroke();
+    if(mode==='orbit')orbit(t);else lanes(t);
+    if(judgment&&t-judgment.t<.52){
+      const type=judgment.type;
+      g.globalAlpha=Math.min(1,Math.max(.1,(.52-(t-judgment.t))*4));
+      label(({perfect:'PERFECT',good:'GOOD',miss:'MISS',offbeat:'OFF BEAT'})[type],400,mode==='orbit'?34:70,20,type==='perfect'?'#9fffe5':type==='good'?'#ffdd97':'#ff8ba8',800);
+      g.globalAlpha=1;
+    }
+  }
+  ready();
+})();
 </script>
 </body>
 </html>
