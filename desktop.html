@@ -43,6 +43,31 @@ audio{width:100%;display:block;margin:12px 0}
 #queue .active{color:#ffabd9}
 #playing{font-weight:400;color:#ffaad9;background:none;font-size:13px}
 @media(max-height:480px){main{top:18%}nav{bottom:2%;padding:3px}svg{width:40px;height:40px;border-radius:10px}header{padding:3px 4%}}
+nav button:first-child svg{background:linear-gradient(150deg,#fc5987,#6127be)}
+nav button:nth-child(2) svg{background:linear-gradient(145deg,#4bf6ff,#4351ee)}
+nav button:nth-child(3) svg{background:linear-gradient(145deg,#78e6df,#087d99)}
+nav button:nth-child(4) svg{background:linear-gradient(145deg,#ffda77,#ea704d)}
+#arena{width:min(100%,48vh);display:block;margin:12px auto;touch-action:none;border-radius:14px}
+#arcade p{font-size:13px;margin:8px 0}
+#start{background:#8cf1da;color:#132234;font-weight:700;min-width:100px}
+#queue{max-height:190px}
+#music{width:min(450px,95vw)}
+#record{width:82px;height:82px;margin:14px auto}
+#info{font-size:13px}
+#music article{gap:4px}
+#music article button{padding:10px}
+@media(max-width:550px){
+ nav{width:96%;max-width:410px;gap:0;padding:7px 3px}
+ nav button{font-size:clamp(10px,2.8vw,12px);padding:5px 0;width:20%}
+ svg{width:12vw;height:12vw;max-width:48px;max-height:48px;border-radius:13px}
+}
+#field{width:min(100%,43vh);display:block;margin:8px auto;touch-action:none;border-radius:14px}
+#pulse p{font-size:13px;margin:8px 0}
+#perks button,#launch{background:#82f6db;color:#172549;font-weight:650;font-size:14px;padding:9px}
+#perks{margin-top:12px}
+#report{font-size:14px}
+nav #openPulse svg{background:linear-gradient(145deg,#62eeba,#137ab0)}
+@media(max-width:550px){nav button{width:16.66%;font-size:clamp(9px,2.5vw,12px)}}
 </style>
 </head>
 <body>
@@ -50,10 +75,26 @@ audio{width:100%;display:block;margin:12px 0}
 <header><strong>✦ &nbsp;Afterglow</strong><button id="playing" hidden>♫ Playing</button><a href="./">Exit ↗</a></header>
 <main><time id="clock"></time><div id="date"></div></main>
 <nav aria-label="Desktop apps">
+<button data-game="road"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#ffdf95" d="M10 31a20 20 0 0 1 40 0z"/><path fill="white" d="M9 50l15-21h3L17 50zm42 0L36 29h-3l10 21zM29 35h2v5h-2zm-1 9h4v7h-4z"/></svg>Rush</button>
+<button data-game="brick"><svg viewBox="0 0 60 60" aria-hidden="true"><path stroke="white" stroke-width="7" d="M10 16h18m4 0h18M10 27h11m4 0h11m4 0h10M20 48h20"/><circle fill="#fff18e" cx="21" cy="38" r="4"/></svg>Break</button>
 <button data-app="pairs"><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="white"><rect x="12" y="13" width="22" height="31" rx="5" transform="rotate(-14 23 29)" opacity=".6"/><rect x="25" y="15" width="22" height="31" rx="5" transform="rotate(12 36 30)"/></g><path fill="#138ea4" d="M37 21l2 7 6 3-7 2-4 7-1-8-6-3 7-2z"/></svg>Pairs</button>
 <button data-app="lights"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M34 7L13 34h14l-2 19 22-29H33Z"/></svg>Lights Out</button>
 <button data-app="music"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="white" d="M21 17l24-6v28a7 6 0 1 1-4-6V21l-16 4v19a7 6 0 1 1-4-6Z"/></svg>Music</button>
+<button id="openPulse"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="17" stroke="white" stroke-width="4" fill="none"/><circle cx="30" cy="30" r="8" fill="white"/><circle cx="45" cy="19" r="6" fill="#ffe598"/></svg>Pulse</button>
 </nav>
+<dialog id="pulse">
+<section><h2>Pulse</h2><button aria-label="Close">✕</button></section>
+<p>Move with WASD, arrows or drag. Auto-fire targets the closest enemy. Collect 10 sparks to heal after a wave.</p>
+<canvas width="340" height="360" id="field"></canvas>
+<article><output id="report"></output><button id="launch">Start</button></article>
+<div id="perks" hidden><p>Wave cleared! Pick an upgrade to continue.</p><button value="hit">+1 damage</button> <button value="speed">Rapid fire</button> <button value="heal">+4 HP</button></div>
+</dialog>
+<dialog id="arcade">
+<section><h2 id="gameName"></h2><button aria-label="Close">✕</button></section>
+<canvas id="arena" width="340" height="400"></canvas>
+<article><output id="points"></output><button id="start">Start</button></article>
+<p>Steer with ← →, A / D or drag on the game.</p>
+</dialog>
 <dialog id="pairs">
 <section><h2>Pairs</h2><button aria-label="Close">✕</button></section>
 <p>Flip two cards to find a matching pair.</p>
@@ -69,11 +110,11 @@ audio{width:100%;display:block;margin:12px 0}
 <dialog id="music">
 <section><h2>Music</h2><button aria-label="Close">✕</button></section>
 <div id="record"></div>
-<strong id="title">Pick songs from your device</strong>
+<strong id="title">Choose a song below</strong>
 <audio controls></audio>
-<article><button id="prev" aria-label="Previous">◀</button><button id="pick">Choose music</button><button id="next" aria-label="Next">▶</button></article>
+<article><button id="prev" aria-label="Previous">◀</button><button id="library">Originals</button><button id="pick">My files</button><button id="next" aria-label="Next">▶</button></article>
 <input id="files" type="file" accept="audio/*" multiple hidden>
-<p id="info" role="status">Files stay on this device. Close the player to keep listening while you play.</p>
+<p id="info" role="status">Music keeps playing when you close this window.</p>
 <div id="queue"></div>
 </dialog>
 <script>
@@ -189,12 +230,12 @@ game('#lights',(tiles,score)=>{
 });
 
 const audio=$('audio'),files=$('#files'),queue=$('#queue');
-let tracks=[],index=0;
+let tracks=[],index=0,playlist=[];
 function play(i){
-  if(!tracks.length)return;
+  if(!tracks.length)return;playlist=tracks;
   index=(i+tracks.length)%tracks.length;
   if(audio.src)URL.revokeObjectURL(audio.src);
-  audio.src=URL.createObjectURL(tracks[index]);
+  audio.src=URL.createObjectURL(tracks[index].id===undefined?tracks[index]:(tracks[index].blob??=synth(tracks[index].id)));
   $('#title').textContent=tracks[index].name;
   $('#info').textContent='Track '+(index+1)+' of '+tracks.length+' · Plays locally';
   Array.from(queue.children).forEach((b,j)=>b.classList.toggle('active',index===j));
@@ -204,19 +245,283 @@ $('#pick').onclick=()=>files.click();
 files.onchange=()=>{
   if(!files.files.length)return;
   tracks=Array.from(files.files);files.value='';
+  showTracks();
+  play(0);
+};
+$('#prev').onclick=()=>play(index-1);
+$('#next').onclick=()=>play(index+1);
+audio.onended=()=>{if(playlist===tracks)play(index+1)};
+audio.onplaying=()=>$('#playing').hidden=false;
+audio.onpause=()=>$('#playing').hidden=true;
+$('#playing').onclick=()=>$('#music').showModal();
+// Both arcade games run only while their window is open.
+const arena=$('#arena'), ctx=arena.getContext('2d'), arcade=$('#arcade');
+const action=$('#start'), score=$('#points');
+let racer,active=false,frame,last,x,ballX,vx,ballY,points,blocks,held,goal,timer,elapsed;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function rect(x,y,w,h,color,r=4){
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function drawGame(){
+  rect(0,0,340,400,'#090c22',0);
+  if(racer){
+    rect(17,0,306,400,'#202443',0);
+    for(const k of [17,320])rect(k,0,3,400,'#ee76c1');
+    for(const k of [118,220])for(let j=-40;j<400;j+=40)rect(k,j+elapsed%40,2,20,'#747294');
+    function car(cx,cy,color){
+      rect(cx-18,cy,36,54,color,9);
+      rect(cx-14,cy+11,28,14,'#171a34');
+      rect(cx-12,cy+37,24,8,'#171a34');
+      for(const side of [-14,6])rect(cx+side,cy+3,8,4,'white');
+    }
+    blocks.forEach(b=>car(b.x,b.y,'#fc6188'));
+    car(x,328,'#54ead7');
+  }else{
+    for(const b of blocks)rect(b.x,b.y,49,17,b.color);
+    rect(x-37,365,74,10,'#65efdb');
+    rect(x-21,365,42,3,'white');
+    rect(ballX-6,ballY-6,12,12,'#fff6cc',6);
+  }
+  score.value=points+(racer?' passed':' / 30 bricks');
+}
+function resetArcade(){
+  x=goal=170;ballX=170;ballY=345;vx=130;speedY=-240;
+  held=elapsed=timer=points=0;blocks=[];
+  if(!racer)for(let i=0;i<30;i++)blocks.push({x:10+i%6*54,y:32+Math.floor(i/6)*22,color:['#fa739d','#ffa576','#ffdc81','#70e3de','#a88bff'][Math.floor(i/6)]});
+  drawGame();
+}
+let speedY;
+function stopGame(label){
+  active=false;cancelAnimationFrame(frame);action.textContent=label;held=0;
+}
+function run(now){
+  if(!active)return;
+  const dt=Math.min(.033,(now-last)/1000);last=now;
+  const bound=racer?37:38;
+  if(held)goal=x+held*390*dt;
+  x=clamp(x+clamp(goal-x,-500*dt,500*dt),bound,340-bound);
+  let result='';
+  if(racer){
+    const speed=Math.min(480,190+points*8);
+    elapsed+=dt*speed;timer-=dt*speed;
+    if(timer<=0){
+      const lane=Math.floor(Math.random()*3);
+      blocks.push({x:68+lane*102,y:-55});
+      if(points>=6&&Math.random()<.4)blocks.push({x:68+((lane+1)%3)*102,y:-55});
+      timer=210;
+    }
+    for(const b of blocks){
+      b.y+=speed*dt;
+      if(Math.abs(x-b.x)<33&&b.y>277&&b.y<379)result='Crash · Retry';
+      if(b.y>400)points++;
+    }
+    blocks=blocks.filter(b=>b.y<=400);
+  }else{
+    const oldY=ballY;
+    ballX+=vx*dt;ballY+=speedY*dt;
+    if(ballX<6||ballX>334){vx*=-1;ballX=clamp(ballX,6,334)}
+    if(ballY<6){speedY=Math.abs(speedY);ballY=6}
+    if(speedY>0&&oldY<=359&&ballY>=359&&Math.abs(x-ballX)<43){
+      vx=240*(ballX-x)/43;speedY=-Math.sqrt(330*330-vx*vx);ballY=359;
+    }
+    const hit=blocks.findIndex(b=>ballX>b.x-6&&ballX<b.x+55&&ballY>b.y-6&&ballY<b.y+23);
+    if(hit>=0){
+      const b=blocks.splice(hit,1)[0];
+      if(oldY<=b.y-6||oldY>=b.y+23)speedY*=-1;else vx*=-1;
+      points++;if(!blocks.length)result='Won! · Replay';
+    }
+    if(ballY>406)result='Miss · Retry';
+  }
+  drawGame();
+  if(result)stopGame(result);else frame=requestAnimationFrame(run);
+}
+for(const b of document.querySelectorAll('[data-game]'))b.onclick=()=>{
+  racer=b.dataset.game==='road';
+  $('#gameName').textContent=b.textContent.trim();
+  stopGame('Start');resetArcade();arcade.showModal();
+};
+arcade.onclose=()=>stopGame('Start');
+action.onclick=()=>{
+  if(active)return stopGame('Resume');
+  if(action.textContent!=='Resume')resetArcade();
+  action.textContent='Pause';active=true;last=performance.now();frame=requestAnimationFrame(run);
+};
+window.addEventListener('blur',()=>{if(active)stopGame('Resume')});
+window.addEventListener('keydown',e=>{
+  if(!active||!['ArrowLeft','ArrowRight','a','d'].includes(e.key))return;
+  e.preventDefault();held=['ArrowLeft','a'].includes(e.key)?-1:1;
+});
+window.addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){held=0;goal=x}});
+arena.onpointerdown=arena.onpointermove=e=>{
+  if(!active)return;
+  const box=arena.getBoundingClientRect();goal=(e.clientX-box.left)*340/box.width;
+};
+
+// Render original instrumental loops as local PCM for the same player as imported music.
+const songs=[
+  ['Peach Moon',82,[50,46,53,48],[0,7,12,15,14,7,10,3],'Lo-fi'],
+  ['Turbo Bloom',136,[45,41,48,43],[12,7,15,7,19,17,15,10],'Arcade'],
+  ['Glass Harbor',104,[48,53,45,43],[4,11,14,19,16,12,7,9],'Chill'],
+  ['Night Circuit',122,[42,42,45,40],[0,12,10,7,3,7,10,15],'Synth']
+];
+function synth(n){
+  const [name,bpm,roots,notes]=songs[n], rate=22050,step=Math.round(rate*30/bpm);
+  const samples=new Float32Array(step*128),tau=Math.PI*2;
+  function tone(pos,key,len,amp,type){
+    const omega=tau*440*2**((key-69)/12)/rate;
+    for(let j=0;j<step*len;j++){
+      const t=j/(step*len),p=j*omega;
+      const wave=type===1?Math.sin(p+.8*Math.sin(p*2)):Math.sin(p)+.22*Math.sin(2*p);
+      samples[(pos*step+j)%samples.length]+=amp*wave*Math.min(1,j/150)*(1-t)**2;
+    }
+  }
+  for(let i=0;i<128;i++){
+    const root=roots[Math.floor(i/8)%4],beat=i%8;
+    if(beat===0){
+      for(const k of [0,n===2?4:3,7])tone(i,root+k,12,.083,0);
+    }
+    if([0,3,6].includes(beat))tone(i,root-12,3,.21,0);
+    if(beat%2===0||n===1||i%16===7||i%16===11){
+      const note=notes[(beat+2*Math.floor(i/32))%8];
+      tone(i,root+12+note,2.3,.14,n%2);
+      tone(i+3,root+12+note,2,.045,n%2);
+    }
+    for(let j=0;j<step;j++){
+      const t=j/rate;
+      if(i%(n===0?4:2)===0)samples[i*step+j]+=.35*Math.sin(tau*(52*t+1.5*(1-Math.exp(-40*t))))*Math.exp(-20*t);
+      samples[i*step+j]+=(Math.random()-.5)*(beat%4===2?.24:.09)*Math.exp(-(beat%4===2?30:100)*t);
+    }
+  }
+  const data=new DataView(new ArrayBuffer(44+samples.length*2));
+  function label(p,s){for(let j=0;j<s.length;j++)data.setUint8(p+j,s.charCodeAt(j))}
+  label(0,'RIFF');label(8,'WAVEfmt ');label(36,'data');
+  for(const [p,v] of [[4,data.byteLength-8],[16,16],[24,rate],[28,rate*2],[40,data.byteLength-44]])data.setUint32(p,v,true);
+  for(const [p,v] of [[20,1],[22,1],[32,2],[34,16]])data.setUint16(p,v,true);
+  samples.forEach((s,j)=>data.setInt16(44+j*2,Math.tanh(s*1.5)*32767,true));
+  return new Blob([data],{type:'audio/wav'});
+}
+function showTracks(){
   queue.replaceChildren();
   tracks.forEach((f,i)=>{
     const b=queue.appendChild(document.createElement('button'));
     b.textContent=f.name;b.onclick=()=>play(i);
   });
-  play(0);
+}
+function library(){
+  tracks=songs.map(([name,bpm,,,genre],id)=>({name:name+' · '+genre+' / '+bpm+' BPM',id}));
+  showTracks();
+}
+$('#library').onclick=library;
+library();
+// Pulse: steer the drone and collect sparks between waves.
+const pulse=$('#pulse'), field=$('#field'), pen=field.getContext('2d');
+const report=$('#report'),launch=$('#launch'),perks=$('#perks');
+let hero,enemies,shots,gems,wave,clock,spawn,cool,loop,prior,mode;
+const keys=new Set();
+let aim=null;
+function dot(o,r,color){
+  pen.fillStyle=color;pen.beginPath();pen.arc(o.x,o.y,r,0,Math.PI*2);pen.fill();
+}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function move(a,b,len){
+  const f=Math.min(1,len/(dist(a,b)||1));
+  a.x+=(b.x-a.x)*f;a.y+=(b.y-a.y)*f;
+}
+function render(){
+  pen.fillStyle='#101332';pen.fillRect(0,0,340,360);
+  for(let i=10;i<340;i+=20)for(let j=10;j<360;j+=20)dot({x:i,y:j},1,'#323361');
+  gems.forEach(g=>dot(g,3,'#ffdc69'));
+  shots.forEach(s=>dot(s,3,'#85fff7'));
+  for(const e of enemies){
+    dot(e,e.r,e.r>10?'#ff8e55':'#ff477f');
+    dot(e,4,'#290d3d');dot(e,2,'white');
+  }
+  dot(hero,16,'#5affee33');dot(hero,10,hero.safe>0?'white':'#4affdc');dot(hero,6,'#252257');
+  for(let i=0;i<3;i++)dot({x:hero.x+13*Math.cos(clock*4+i*2.094),y:hero.y+13*Math.sin(clock*4+i*2.094)},2,'#a4feff');
+  report.value='Wave '+wave+' · '+Math.ceil(Math.max(0,18-clock))+'s · ♥ '+hero.hp+' · ✦ '+hero.gold;
+}
+function idle(label,state){
+  cancelAnimationFrame(loop);keys.clear();aim=null;mode=state;launch.textContent=label;
+  launch.hidden=state==='shop';perks.hidden=state!=='shop';
+}
+function nextWave(){
+  wave++;clock=spawn=cool=0;enemies=[];shots=[];gems=[];
+  hero.x=170;hero.y=180;hero.safe=1;
+}
+function restart(){
+  hero={hp:6,gold:0,rate:.42,power:1,speed:148};wave=0;nextWave();render();idle('Start','ready');
+}
+function begin(){
+  idle('Pause','playing');prior=performance.now();loop=requestAnimationFrame(update);
+}
+function update(now){
+  if(mode!=='playing')return;
+  const dt=Math.min(.04,(now-prior)/1000);prior=now;clock+=dt;spawn-=dt;cool-=dt;hero.safe-=dt;
+  const dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));
+  const dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));
+  if(dx||dy)move(hero,{x:hero.x+dx*100,y:hero.y+dy*100},hero.speed*dt);
+  else if(aim)move(hero,aim,hero.speed*dt);
+  hero.x=clamp(hero.x,10,330);hero.y=clamp(hero.y,10,350);
+  if(spawn<=0){
+    const edge=Math.floor(Math.random()*4),big=Math.random()<.18;
+    enemies.push({x:edge<2?edge*368-14:Math.random()*340,y:edge>=2?(edge-2)*388-14:Math.random()*360,
+      hp:Math.ceil(wave/3)+(big?2:0),r:big?13:8,speed:(big?31:54)+wave*6+Math.random()*19});
+    spawn=Math.max(.12,.54-wave*.044);
+  }
+  if(cool<=0&&enemies.length){
+    const target=enemies.reduce((a,b)=>dist(a,hero)<dist(b,hero)?a:b);
+    const angle=Math.atan2(target.y-hero.y,target.x-hero.x);
+    shots.push({x:hero.x,y:hero.y,dx:Math.cos(angle)*375,dy:Math.sin(angle)*375});cool=hero.rate;
+  }
+  shots=shots.filter(s=>{
+    s.x+=s.dx*dt;s.y+=s.dy*dt;
+    const hit=enemies.find(e=>e.hp>0&&dist(s,e)<e.r+3);
+    if(hit){hit.hp-=hero.power;return false}
+    return s.x>-20&&s.x<360&&s.y>-20&&s.y<380;
+  });
+  enemies=enemies.filter(e=>{
+    if(e.hp<=0){gems.push({x:e.x,y:e.y});return false}
+    move(e,hero,e.speed*dt);
+    if(dist(e,hero)<e.r+9&&hero.safe<=0){hero.hp--;hero.safe=.85;return false}
+    return true;
+  });
+  gems=gems.filter(g=>{
+    if(dist(g,hero)<60)move(g,hero,270*dt);
+    if(dist(g,hero)<14){hero.gold++;return false}return true;
+  });
+  render();
+  if(hero.hp<=0)return idle('Retry','over');
+  if(clock>=18){
+    hero.hp+=Math.floor(hero.gold/10);hero.gold%=10;render();
+    return idle('','shop');
+  }
+  loop=requestAnimationFrame(update);
+}
+$('#openPulse').onclick=()=>{if(!hero)restart();pulse.showModal()};
+launch.onclick=()=>{
+  if(mode==='playing')return idle('Resume','paused');
+  if(mode==='over')restart();
+  begin();
 };
-$('#prev').onclick=()=>play(index-1);
-$('#next').onclick=()=>play(index+1);
-audio.onended=()=>{if(index+1<tracks.length)play(index+1)};
-audio.onplaying=()=>$('#playing').hidden=false;
-audio.onpause=()=>$('#playing').hidden=true;
-$('#playing').onclick=()=>$('#music').showModal();
+perks.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(b.value==='speed')hero.rate=Math.max(.075,hero.rate*.72);
+  if(b.value==='hit')hero.power++;
+  if(b.value==='heal')hero.hp+=4;
+  nextWave();begin();
+});
+function pausePulse(){if(mode==='playing')idle('Resume','paused')}
+pulse.onclose=pausePulse;window.addEventListener('blur',pausePulse);
+window.addEventListener('keydown',e=>{
+  const key=e.key.toLowerCase();
+  if(mode==='playing'&&['arrowleft','arrowright','arrowup','arrowdown','w','a','s','d'].includes(key)){
+    e.preventDefault();keys.add(key);aim=null;
+  }
+});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+field.onpointerdown=field.onpointermove=e=>{
+  if(mode!=='playing'||!e.buttons)return;
+  const b=field.getBoundingClientRect();aim={x:(e.clientX-b.left)*340/b.width,y:(e.clientY-b.top)*360/b.height};
+};
 </script>
 </body>
 </html>
